@@ -1,4 +1,4 @@
-module master_frame (  // DO NOT REMOVE IO PORTS
+module fpga_frame (  // DO NOT REMOVE IO PORTS
     // 50 MHz System Clock (50 MHz 50% Duty Cycle)
     input wire CLK,
 
