@@ -1,0 +1,2 @@
+NET "o"       LOC = "P4"  | IOSTANDARD = LVCMOS33;
+NET "i"       LOC = "C3"  | IOSTANDARD = LVCMOS33;
