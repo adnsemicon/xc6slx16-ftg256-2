@@ -24,8 +24,8 @@ all:
 	@make -s $(LOG_DIR)
 	@make -s $(BUILD_DIR)/implement.ifn
 	@make -s $(BUILD_DIR)/implement.prj $(UCF_FILE)
-	@cd $(BUILD_DIR) && xst -ifn implement.ifn -ofn ../$(LOG_DIR)/implement.log
-	@cd $(BUILD_DIR) && ngdbuild -p $(PART) -uc ../$(UCF_FILE) $(TOP) -sd .
+	@cd $(BUILD_DIR) && xst -ifn implement.ifn -ofn $(LOG_DIR)/implement.log
+	@cd $(BUILD_DIR) && ngdbuild -p $(PART) -uc $(UCF_FILE) $(TOP) -sd .
 	@cd $(BUILD_DIR) && map -w -pr b $(TOP).ngd -o $(TOP).ncd $(TOP).pcf
 	@cd $(BUILD_DIR) && par -ol std -w $(TOP).ncd $(TOP)_routed $(TOP).pcf
 	@cd $(BUILD_DIR) && bitgen -w -b -g UnusedPin:Pullnone -g compress -g Reset_on_err:Yes -g configrate:26 -g spi_buswidth:1 -g startupclk:cclk -g binary:yes $(TOP)_routed.ncd $(TOP)_routed $(TOP).pcf
@@ -37,7 +37,7 @@ all:
 	@echo "assignFile -p 1 -file $(TOP)_routed.bit" >> $(BUILD_DIR)/impact.cmd
 	@echo "Program -p 1" >> $(BUILD_DIR)/impact.cmd
 	@echo "quit" >> $(BUILD_DIR)/impact.cmd
-	@cd $(BUILD_DIR) && impact -batch impact.cmd > ../$(LOG_DIR)/impact.log
+	@cd $(BUILD_DIR) && impact -batch impact.cmd > $(LOG_DIR)/impact.log
 	@mv -f $(BUILD_DIR)/_impactbatch.log $(LOG_DIR)/ 2>/dev/null || true
 
 # Create build and log directories
@@ -65,7 +65,7 @@ $(BUILD_DIR)/implement.ifn: | $(BUILD_DIR) $(LOG_DIR)
 # Generate project file list inside build/ (paths are relative to build/)
 $(BUILD_DIR)/implement.prj: $(ALL_V_FILES) | $(BUILD_DIR) $(LOG_DIR)
 	@rm -f $@
-	@$(foreach file, $(ALL_V_FILES), echo "verilog work ../$(file)" >> $@;)
+	@$(foreach file, $(ALL_V_FILES), echo "verilog work $(file)" >> $@;)
 
 clean:
 	@rm -rf $(BUILD_DIR)
