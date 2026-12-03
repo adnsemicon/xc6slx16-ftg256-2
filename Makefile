@@ -15,7 +15,7 @@ UCF_FILE  := $(SRC_DIR)/$(TOP).ucf
 TRANSLATED_V := $(patsubst $(SRC_DIR)/%.sv,$(BUILD_DIR)/%_sv2v.v,$(SV_FILES))
 ALL_V_FILES  := $(V_FILES) $(TRANSLATED_V)
 
-.PHONY: all program clean clean_full $(BUILD_DIR) $(LOG_DIR)
+.PHONY: all clean clean_full $(BUILD_DIR) $(LOG_DIR)
 
 # Default target: build bitstream
 all:
